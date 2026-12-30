@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src http: https:; base-uri 'none'; form-action 'none'">
+<title>Dropline</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d57'/%3E%3Cpath d='M16 6v14m-6-6 6 6 6-6M8 26h16' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Dropline</h1>
+  <p id="state" role="status">Not connected</p>
+</header>
+
+<main>
+  <form id="connect" class="panel" autocomplete="off">
+    <p class="lead">Send logs and files from this computer straight to the person helping you.</p>
+    <div class="fields">
+      <label>Endpoint
+        <input id="endpoint" required spellcheck="false" placeholder="192.168.1.20:8787">
+      </label>
+      <label>Code
+        <input id="code" required spellcheck="false" maxlength="12" placeholder="ABCD-2345">
+      </label>
+      <label>This computer <span class="hint">optional</span>
+        <input id="machine" spellcheck="false" maxlength="40" placeholder="Name or number">
+      </label>
+    </div>
+    <button id="go" class="primary">Connect</button>
+    <div id="problem" class="problem" role="alert" hidden></div>
+  </form>
+
+  <div id="work" hidden>
+    <section class="panel" id="dropzone">
+      <label for="paste">Paste a log or a message</label>
+      <textarea id="paste" rows="9" spellcheck="false" placeholder="Paste here, or drop files anywhere on this page"></textarea>
+      <div class="row">
+        <button id="send" type="button" class="primary">Send text</button>
+        <button id="pick" type="button">Choose files</button>
+        <input id="files" type="file" multiple hidden>
+        <span class="hint" id="limit"></span>
+      </div>
+      <ul id="sent" aria-label="Sent from this computer"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Messages for you</h2>
+      <p id="none" class="hint">Replies and commands to run will show here.</p>
+      <ol id="messages" aria-live="polite"></ol>
+    </section>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
