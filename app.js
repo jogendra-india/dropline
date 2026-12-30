@@ -222,7 +222,8 @@ function sendData(make, name, kind) {
     const { data, error } = await ready;
     if (error) { ui.fail('Could not read it. Copy the file to the Desktop and send the copy.'); return false; }
     try {
-      await deliver(data, name, kind, ui);
+      // The first pasted line is a label for this list only, never a file name.
+      await deliver(data, kind === 'text' ? 'paste.txt' : name, kind, ui);
       ui.done(`Sent, ${size(data.size)}`);
       return true;
     } catch (err) {
